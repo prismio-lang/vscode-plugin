@@ -3,6 +3,13 @@
 What changes in the Prismio extension for VS Code. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+Language features that arrive with the compiler's 0.3.0 need no change in the extension: the grammar is generated from the
+compiler's token tables, which gained no words, and everything else is the server's. The grammar test now colours a struct
+written as a field's type, a destructuring pattern, a tuple, `?` and a `match` arm without braces. What the server answers
+for them (the outline of a nested struct, the type of a tuple, the name a pattern binds) needs a toolchain that ships 0.3.0.
+
 ## [0.1.0] - 2026-11-11
 
 First release. The extension is a client of the toolchain's own language server, `prismio lsp`: everything that has

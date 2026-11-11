@@ -48,6 +48,17 @@ test("a sample is coloured as the language reads it", async () => {
   has("    let mut x = 0xFF_FF", "0xFF_FF", "constant.numeric.hex.prismio");
   has("    for i in 0..<10 {", "0", "constant.numeric.decimal.prismio");
   has("    if a and not b { }", "and", "keyword.operator.word.prismio");
+  // Syntax added to the language in 0.3.0 is made of words the tables already hold, so it colours without a rule
+  // of its own: a struct written as a field's type, a pattern, a tuple, `?`, and a `match` arm that is one statement.
+  has("    size: struct { w: Int, h: Int },", "struct", "storage.type.prismio");
+  has("    size: struct { w: Int, h: Int },", "Int", "support.type.builtin.prismio");
+  has("    let Point { x, y: why, .. } = p", "Point", "entity.name.type.prismio");
+  has("    let Point { x, y: why, .. } = p", "..", "keyword.operator.prismio");
+  has("    let (a, b) = t", "let", "storage.type.prismio");
+  has("    let n = parse(s)?", "parse", "entity.name.function.call.prismio");
+  has("        Shape.Circle => print(),", "=>", "keyword.operator.prismio");
+  has("        Shape.Circle => print(),", "print", "entity.name.function.call.prismio");
+  has("    match s {", "match", "keyword.control.prismio");
   has("    let s = \"a\\n\"", "\\n", "constant.character.escape.prismio");
   has("// a comment", "// a comment", "comment.line.double-slash.prismio");
   has("/// doc line", "/// doc line", "comment.line.documentation.prismio");
