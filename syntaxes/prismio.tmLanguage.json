@@ -163,11 +163,11 @@
           }
         },
         {
-          "match": "\\b(prop|codeset|typelist|workload)(?=\\s+[A-Za-z_])",
+          "match": "\\b(prop|codeset|typelist|workload|module)(?=\\s+[A-Za-z_])",
           "name": "storage.type.prismio"
         },
         {
-          "match": "\\b(public|private|internal|unique|cold|hot|inline|noinline|noreturn|async|export|naked|section|align|repr|packed|volatile)\\b(?=\\s+[A-Za-z_(])",
+          "match": "\\b(public|private|internal|unique|cold|hot|inline|noinline|noreturn|async|export|naked|section|align|repr|packed|volatile|prelude|freestanding|runtime|lang)\\b(?=\\s+[A-Za-z_(])",
           "name": "storage.modifier.prismio"
         },
         {
