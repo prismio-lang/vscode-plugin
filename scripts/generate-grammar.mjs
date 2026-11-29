@@ -77,7 +77,7 @@ export function buildGrammar(tokens) {
       declaration: {
         patterns: [
           { match: "\\b(fn)\\s+([A-Za-z_][A-Za-z0-9_]*)", captures: { 1: { name: "storage.type.function.prismio" }, 2: { name: "entity.name.function.prismio" } } },
-          { match: "\\b(struct|enum|trait|codeset|typelist)\\s+([A-Za-z_][A-Za-z0-9_]*)", captures: { 1: { name: "storage.type.prismio" }, 2: { name: "entity.name.type.prismio" } } },
+          { match: "\\b(struct|enum|trait|codeset|typelist|type)\\s+([A-Za-z_][A-Za-z0-9_]*)", captures: { 1: { name: "storage.type.prismio" }, 2: { name: "entity.name.type.prismio" } } },
           { match: `\\b(${declarations.join("|")})(?=\\s+[A-Za-z_])`, name: "storage.type.prismio" },
           { match: `\\b(${markers.join("|")})\\b(?=\\s+[A-Za-z_(])`, name: "storage.modifier.prismio" },
           // Module assembly: `asm "..."` at the top level, where the word is followed by a string.

@@ -152,7 +152,7 @@
           }
         },
         {
-          "match": "\\b(struct|enum|trait|codeset|typelist)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "match": "\\b(struct|enum|trait|codeset|typelist|type)\\s+([A-Za-z_][A-Za-z0-9_]*)",
           "captures": {
             "1": {
               "name": "storage.type.prismio"
@@ -163,11 +163,11 @@
           }
         },
         {
-          "match": "\\b(prop|codeset|typelist|workload|module)(?=\\s+[A-Za-z_])",
+          "match": "\\b(type|prop|codeset|typelist|workload|module)(?=\\s+[A-Za-z_])",
           "name": "storage.type.prismio"
         },
         {
-          "match": "\\b(public|private|internal|unique|cold|hot|inline|noinline|noreturn|async|export|naked|section|align|repr|packed|volatile|prelude|freestanding|runtime|lang)\\b(?=\\s+[A-Za-z_(])",
+          "match": "\\b(public|private|internal|unique|cold|hot|inline|noinline|noreturn|async|export|naked|section|align|repr|packed|volatile|prelude|part|freestanding|runtime|lang)\\b(?=\\s+[A-Za-z_(])",
           "name": "storage.modifier.prismio"
         },
         {
