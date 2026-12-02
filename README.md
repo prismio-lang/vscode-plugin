@@ -22,7 +22,7 @@ that builds your program, so the editor and the build cannot disagree about the 
 
 ## Requirements
 
-VS Code 1.100 or newer, and the Prismio toolchain 0.2.0 or newer (it ships `prismio-lsp`), with `prismio` on `PATH` or in `~/.prismio/bin`, or its path in the setting
+VS Code 1.100 or newer, and the Prismio toolchain 0.2.0 or newer (it ships `prismio-lsp`; 0.3.0 for the 0.3 language and for formatting `build.ums`), with `prismio` on `PATH` or in `~/.prismio/bin`, or its path in the setting
 `prismio.path`. The server version is the toolchain's version: to get a newer language, install a newer
 toolchain. Without a toolchain the extension still highlights (the grammar is generated from the
 compiler's token tables) and says so.

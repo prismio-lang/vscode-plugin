@@ -3,7 +3,9 @@
 What changes in the Prismio extension for VS Code. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.2.0] - 2026-12-02
+
+For the compiler's 0.3.0. The extension still works with a 0.2.0 toolchain; the answers below need 0.3.0.
 
 - The grammar colours a tag (`@derive(Eq)`, `@test`: the `@` and its name) and a `name:` label (a named argument, a struct
   literal's field, a parameter). Both were plain text before.

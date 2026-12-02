@@ -2,7 +2,7 @@
   "name": "prismio",
   "displayName": "Prismio",
   "description": "The Prismio language: diagnostics, completion, navigation and refactoring from the toolchain's own language server.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "Prismio",
   "icon": "images/icon.png",
   "license": "Apache-2.0",
