@@ -70,7 +70,7 @@ test("go to definition crosses files", async () => {
 
 test("go to definition reaches the library, whose source the server writes out", async () => {
   const found = await vscode.commands.executeCommand<(vscode.Location | vscode.LocationLink)[]>("vscode.executeDefinitionProvider", main.uri, at(main, "println", "println(n"));
-  assert.ok(found.length >= 1 && JSON.stringify(found).includes("io.psm"), JSON.stringify(found));
+  assert.ok(found.length >= 1 && JSON.stringify(found).includes("std/io/"), JSON.stringify(found));
   const target = "targetUri" in found[0] ? found[0].targetUri : found[0].uri;
   const text = (await vscode.workspace.openTextDocument(target)).getText();
   assert.ok(text.includes("fn println"), "the library's source opens: " + target.fsPath);
@@ -89,6 +89,19 @@ test("completion after a dot lists the members", async () => {
     const list = await vscode.commands.executeCommand<vscode.CompletionList>("vscode.executeCompletionItemProvider", main.uri, new vscode.Position(line, "    let n = add(p.".length), ".");
     const labels = list.items.map((i) => (typeof i.label === "string" ? i.label : i.label.label));
     assert.ok(["x", "y", "sum"].every((l) => labels.includes(l)), `${main.lineAt(line).text} => ${labels.slice(0, 20).join(",")}`);
+  } finally {
+    await editor.edit((b) => b.replace(main.lineAt(line).range, original));
+  }
+});
+
+test("no snippet is offered after a dot", async () => {
+  const line = at(main, "add(p.x", "add(p.x").line;
+  const original = main.lineAt(line).text;
+  await editor.edit((b) => b.replace(main.lineAt(line).range, "    let n = add(p.i, p.sum())"));
+  try {
+    const list = await vscode.commands.executeCommand<vscode.CompletionList>("vscode.executeCompletionItemProvider", main.uri, new vscode.Position(line, "    let n = add(p.i".length));
+    const snippets = list.items.filter((i) => i.kind === vscode.CompletionItemKind.Snippet).map((i) => (typeof i.label === "string" ? i.label : i.label.label));
+    assert.deepStrictEqual(snippets, []);
   } finally {
     await editor.edit((b) => b.replace(main.lineAt(line).range, original));
   }
@@ -379,13 +392,13 @@ test("completion on an import line offers modules", async () => {
   await withFiles({ "imports.psm": "import st\n\nfn main() -> Int {\n    return 0\n}\n" }, "imports.psm", async (doc) => {
     const items = await completions(doc, 0, 9, "std.io");
     const labels = items.map(label);
-    assert.ok(["std.io", "std.string", "shapes"].every((l) => labels.includes(l)), labels.slice(0, 30).join(","));
+    assert.ok(["std.io", "std.math", "shapes"].every((l) => labels.includes(l)), labels.slice(0, 30).join(","));
     assert.ok(items.filter((i) => ["std.io", "shapes"].includes(label(i))).every((i) => i.kind === vscode.CompletionItemKind.Module));
     const e = new vscode.WorkspaceEdit();
     e.replace(doc.uri, doc.lineAt(0).range, "import std.");
     await vscode.workspace.applyEdit(e);
     const members = await completions(doc, 0, 11, "io", ".");
-    assert.ok(["io", "string", "vec"].every((l) => members.map(label).includes(l)), members.map(label).slice(0, 30).join(","));
+    assert.ok(["io", "math", "collections"].every((l) => members.map(label).includes(l)), members.map(label).slice(0, 30).join(","));
   });
 });
 

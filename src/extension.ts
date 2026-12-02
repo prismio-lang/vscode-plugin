@@ -10,6 +10,7 @@ import * as vscode from "vscode";
 import { PrismioCodeLenses } from "./codelens";
 import { newProject } from "./newProject";
 import { Server } from "./server";
+import { registerSnippets } from "./snippets";
 import { StatusBar } from "./status";
 import { debugTarget, runTask, taskProvider } from "./tasks";
 
@@ -34,6 +35,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<Prismi
     lenses,
     vscode.languages.registerCodeLensProvider([{ language: "prismio" }, { language: "ums" }], lenses),
     vscode.tasks.registerTaskProvider("prismio", taskProvider),
+    registerSnippets(context),
     vscode.commands.registerCommand("prismio.showOutput", () => output.show()),
     vscode.commands.registerCommand("prismio.restartServer", () => server?.restart()),
     vscode.commands.registerCommand("prismio.newProject", newProject),

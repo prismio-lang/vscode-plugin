@@ -42,6 +42,8 @@ for them (the outline of a nested struct, the type of a tuple, the name a patter
 
 ### Fixed
 
+- Snippets were offered wherever their prefix matched: after a `.` (`s.de` listed `derive`), after `@` and on an
+  `import` line. The extension serves them itself now and leaves those places to the language server.
 - Enter after a manifest line that opens a bracket and holds a string (`executable("app") {`) did not indent.
 - The grammar coloured `t.0.1` (a tuple indexed twice) as `t.` and the float `0.1`.
 

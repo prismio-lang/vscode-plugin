@@ -35,3 +35,11 @@ export const STATE_WORDS: Record<ServerState, string> = {
 
 export const statusText = (state: ServerState, version: string | undefined): string =>
   `${STATE_ICONS[state]} Prismio${version ? " " + version : ""}`;
+
+// Whether a snippet belongs where the word being typed starts, given the line up to the cursor. Not in the name
+// after a `.` (the value's members are the server's to list), not after `@` (a tag name follows, and the `derive`
+// snippet writes its own `@`), and not on an import line.
+export function snippetsApplyAt(linePrefix: string): boolean {
+  const before = linePrefix.replace(/[\p{ID_Continue}]*$/u, "").trimEnd();
+  return !before.endsWith(".") && !linePrefix.trimEnd().endsWith("@") && !before.endsWith("@") && !/^\s*(import|from)\s/.test(linePrefix);
+}

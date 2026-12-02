@@ -188,12 +188,6 @@
         }
       }
     ],
-    "snippets": [
-      {
-        "language": "prismio",
-        "path": "./snippets/prismio.json"
-      }
-    ],
     "configurationDefaults": {
       "[prismio]": {
         "editor.tabSize": 4,

@@ -1,7 +1,7 @@
 // The editor-free helpers: version parsing, the missing-server message, project names and the status text.
 import assert from "node:assert";
 import { test } from "node:test";
-import { missingServerMessage, parseVersion, statusText, validProjectName } from "../out/src/pure.js";
+import { missingServerMessage, parseVersion, snippetsApplyAt, statusText, validProjectName } from "../out/src/pure.js";
 
 test("the version is the second word of the first line of --version", () => {
   assert.strictEqual(parseVersion("prismio 0.2.0\nllvm 23.1.5\ncompiler /x\nstdlib /y\n"), "0.2.0");
@@ -28,4 +28,13 @@ test("the status text names the toolchain version and the server state", () => {
   assert.strictEqual(statusText("running", "0.2.0"), "$(check) Prismio 0.2.0");
   assert.strictEqual(statusText("no-server", "0.2.0"), "$(warning) Prismio 0.2.0");
   assert.strictEqual(statusText("starting", undefined), "$(sync~spin) Prismio");
+});
+
+test("snippets are offered for a statement, not for a member, a tag or an import", () => {
+  for (const line of ["", "    ", "    ma", "    let x = ma", "x = a.b + ma", "// ends in a dot. Then ma"]) {
+    assert.ok(snippetsApplyAt(line), JSON.stringify(line));
+  }
+  for (const line of ["s.", "s.ma", "    .ma", "s. ma", "@", "@de", "import st", "from std.io import pr"]) {
+    assert.ok(!snippetsApplyAt(line), JSON.stringify(line));
+  }
 });
