@@ -68,4 +68,6 @@ test("the Prismio defaults: four spaces, and this extension formats", () => {
   assert.strictEqual(defaults["editor.tabSize"], 4);
   assert.strictEqual(defaults["editor.insertSpaces"], true);
   assert.strictEqual(defaults["editor.defaultFormatter"], "Prismio.prismio");
+  // Where the server has nothing to offer, VS Code would fill the list with every word of the file.
+  assert.strictEqual(defaults["editor.wordBasedSuggestions"], "off");
 });

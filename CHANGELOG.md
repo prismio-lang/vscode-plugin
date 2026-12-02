@@ -33,7 +33,11 @@ for them (the outline of a nested struct, the type of a tuple, the name a patter
 
 - After a `.` the list holds what is written for the value's type: its fields, methods and properties. `n.` on an `Int`
   no longer lists every library function that takes a count or a descriptor first, a `String` is not offered the file
-  system, and a `T?` offers only what is written for optionals.
+  system, and a `T?` offers only what is written for optionals. `std.term`'s colour methods are not on a bare `s.`
+  until the file imports it (a letter after the dot finds them, with the import), the core traits' methods (`eq`,
+  `cmp`, `hash`, `show`) come last, `t.` on a tuple offers `0`, `1`, and `1.` offers nothing.
+- VS Code's word suggestions are off in Prismio files: where the server had nothing to offer, every word of the file
+  was listed.
 - Toggle Line Comment in `build.ums` writes `//`, as `prismio init` and the JetBrains plugin do (`#` is still read).
 
 ### Fixed
