@@ -13,6 +13,13 @@ For the compiler's 0.3.0. The extension still works with a 0.2.0 toolchain; the 
   and finds it with go to definition, references and rename; a read of a name known to hold a value (`if x != none { x }`)
   hovers as the value's type, not as the optional.
 
+- Snippets `derive` (a struct with derived traits), `ifsome` (`if (maybe != none) { }`), `matcho` (a `match` on an optional)
+  and `named` (a call with a named argument). Each expansion is compiled by the tests.
+- Fixed: the grammar coloured `t.0.1` (a tuple indexed twice) as `t.` and the float `0.1`.
+- With a 0.3.0 toolchain built from the same change: hover on a parameter with a default shows it (`height: Int = 2`), go to
+  definition on a nested struct written as a type (`Window.size`) reaches it, and go to definition on `import std.io` offers
+  the package's files (it answered nothing).
+
 Other language features that arrive with the compiler's 0.3.0 need no change in the extension: the grammar is generated from the
 compiler's token tables, which gained no words, and everything else is the server's. The grammar test now colours a struct
 written as a field's type, a destructuring pattern, a tuple, `?` and a `match` arm without braces. What the server answers

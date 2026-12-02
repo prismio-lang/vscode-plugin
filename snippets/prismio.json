@@ -83,5 +83,25 @@
     "prefix": "extern",
     "body": "extern fn ${1:name}(${2}) -> ${3:Int}",
     "description": "External function declaration"
+  },
+  "derive": {
+    "prefix": "derive",
+    "body": ["@derive(${1:Eq})", "struct ${2:Name} {", "\t${3:field}: ${4:Int},", "\t$0", "}"],
+    "description": "Create a struct with derived traits"
+  },
+  "ifsome": {
+    "prefix": "ifsome",
+    "body": ["if (${1:maybe} != none) {", "\t$0", "}"],
+    "description": "Narrow an optional to its value"
+  },
+  "matcho": {
+    "prefix": "matcho",
+    "body": ["match ${1:maybe} {", "\tnone => { $0 }", "\t${2:v} => { }", "}"],
+    "description": "Match an optional: none, or its value"
+  },
+  "named": {
+    "prefix": "named",
+    "body": ["${1:area}(${2:height}: ${3:3})$0"],
+    "description": "Call with a named argument"
   }
 }

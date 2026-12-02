@@ -70,7 +70,8 @@ export function buildGrammar(tokens) {
           { name: "constant.numeric.hex.prismio", match: "\\b0[xX][0-9A-Fa-f](?:_?[0-9A-Fa-f])*\\b" },
           { name: "constant.numeric.octal.prismio", match: "\\b0[oO][0-7](?:_?[0-7])*\\b" },
           { name: "constant.numeric.binary.prismio", match: "\\b0[bB][01](?:_?[01])*\\b" },
-          { name: "constant.numeric.float.prismio", match: "\\b\\d(?:_?\\d)*\\.(?!\\.)\\d(?:_?\\d)*(?:[eE][+-]?\\d+)?\\b|\\b\\d(?:_?\\d)*[eE][+-]?\\d+\\b" },
+          // Not after a member's `.`: `t.0.1` indexes a tuple twice. After a range (`0..0.5`) a float is a float.
+          { name: "constant.numeric.float.prismio", match: "(?<![^.]\\.)(?:\\b\\d(?:_?\\d)*\\.(?!\\.)\\d(?:_?\\d)*(?:[eE][+-]?\\d+)?\\b|\\b\\d(?:_?\\d)*[eE][+-]?\\d+\\b)" },
           { name: "constant.numeric.decimal.prismio", match: "\\b\\d(?:_?\\d)*\\b" },
         ],
       },

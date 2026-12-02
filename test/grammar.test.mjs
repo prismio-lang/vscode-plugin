@@ -55,6 +55,11 @@ test("a sample is coloured as the language reads it", async () => {
   has("    let Point { x, y: why, .. } = p", "Point", "entity.name.type.prismio");
   has("    let Point { x, y: why, .. } = p", "..", "keyword.operator.prismio");
   // Tags and named arguments (0.3.0).
+  // `t.0.1` indexes a tuple twice; a float after a range is still a float.
+  has("    let y = t.0.1", "0", "constant.numeric.decimal.prismio");
+  has("    let y = t.0.1", "1", "constant.numeric.decimal.prismio");
+  has("    for i in 0..0.5 {", "0.5", "constant.numeric.float.prismio");
+  has("    let x = 1.5e3", "1.5e3", "constant.numeric.float.prismio");
   has("@derive(Eq, Display)", "derive", "entity.name.tag.prismio");
   has("@derive(Eq, Display)", "@", "punctuation.definition.tag.prismio");
   has("    total(by: 3, start: 1)", "by", "variable.other.property.prismio");

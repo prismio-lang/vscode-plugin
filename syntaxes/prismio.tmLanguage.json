@@ -136,7 +136,7 @@
         },
         {
           "name": "constant.numeric.float.prismio",
-          "match": "\\b\\d(?:_?\\d)*\\.(?!\\.)\\d(?:_?\\d)*(?:[eE][+-]?\\d+)?\\b|\\b\\d(?:_?\\d)*[eE][+-]?\\d+\\b"
+          "match": "(?<![^.]\\.)(?:\\b\\d(?:_?\\d)*\\.(?!\\.)\\d(?:_?\\d)*(?:[eE][+-]?\\d+)?\\b|\\b\\d(?:_?\\d)*[eE][+-]?\\d+\\b)"
         },
         {
           "name": "constant.numeric.decimal.prismio",

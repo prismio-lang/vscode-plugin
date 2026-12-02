@@ -17,7 +17,8 @@ const text = (snippet) => [].concat(snippet.body).join("\n").replace(/\t/g, "   
 // Valid text for a placeholder, by its default text; an entry under the snippet's name overrides.
 const VALUES = { name: "name", Name: "Shape", Int: "Int", field: "field", Variant1: "First", Variant2: "Second", U16: "U16",
   Entry1: "One", Entry2: "Two", "0": "0", "1": "1", Type: "Holder", method: "method", true: "true", item: "item",
-  collection: "collection", i: "i", n: "3", var: "var", value: "scrutinee", result: 'println("a")', default: 'println("b")' };
+  collection: "collection", i: "i", n: "3", var: "var", value: "scrutinee", result: 'println("a")', default: 'println("b")',
+  Eq: "Eq", maybe: "maybe", v: "v", area: "area", height: "height", "3": "3" };
 const OVERRIDES = { match: {}, let: {}, letm: {}, pln: { "": '"hello"' }, fn: { "": "return 0" } };
 // What the user types at $0 or into an empty ${n}, where the snippet cannot compile without it.
 const EMPTY = { fn: "return 0", pln: '"hello"' };
@@ -36,7 +37,7 @@ test("no snippet contains a semicolon, which is not in the language", () => {
 });
 
 test("every snippet the JetBrains plugin has is here", () => {
-  for (const name of ["main", "fn", "fnv", "struct", "enum", "codeset", "impl", "if", "ife", "while", "for", "forr", "match", "let", "letm", "pln", "extern"]) {
+  for (const name of ["main", "fn", "fnv", "struct", "enum", "codeset", "impl", "if", "ife", "while", "for", "forr", "match", "let", "letm", "pln", "extern", "derive", "ifsome", "matcho", "named"]) {
     assert.ok(snippets[name], `snippet ${name} is missing`);
     assert.strictEqual(snippets[name].prefix, name);
   }
@@ -44,15 +45,16 @@ test("every snippet the JetBrains plugin has is here", () => {
 
 test("every snippet expands to code the compiler accepts", { skip: process.env.PRISMIO ? false : "set PRISMIO to compile the snippets" }, () => {
   const dir = mkdtempSync(join(tmpdir(), "prismio-snippets-"));
-  const declaration = /^(fn|struct|enum|codeset|impl|extern)\b/;
+  const declaration = /^(fn|struct|enum|codeset|impl|extern|@derive)\b/;
   const failures = [];
   try {
     for (const [name, snippet] of Object.entries(snippets)) {
       const body = expand(name, snippet);
-      const prelude = name === "impl" ? "struct Holder { n: Int }\n\n" : "";
+      const prelude = name === "impl" ? "struct Holder { n: Int }\n\n"
+        : name === "named" ? "fn area(height: Int) -> Int { return height }\n\n" : "";
       const file = declaration.test(body)
         ? `import std.io\n\n${prelude}${body}\n`
-        : `import std.io\n\nfn main() -> Int {\n    let collection = [1, 2]\n    let scrutinee = 0\n    ${body.replace(/\n/g, "\n    ")}\n    return 0\n}\n`;
+        : `import std.io\n\n${prelude}fn main() -> Int {\n    let collection = [1, 2]\n    let scrutinee = 0\n    let maybe: Int? = none\n    ${body.replace(/\n/g, "\n    ")}\n    return 0\n}\n`;
       writeFileSync(join(dir, "snippet.psm"), file);
       try {
         execFileSync(process.env.PRISMIO, ["check", "snippet.psm"], { cwd: dir, encoding: "utf8", env: { ...process.env, PRISMIO_INTERNAL_HOSTED: "1" }, stdio: "pipe" });
