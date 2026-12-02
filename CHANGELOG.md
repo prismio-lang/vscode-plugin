@@ -3,27 +3,43 @@
 What changes in the Prismio extension for VS Code. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [0.2.0] - 2026-12-02
+## [0.2.0] - 2026-12-03
 
 For the compiler's 0.3.0. The extension still works with a 0.2.0 toolchain; the answers below need 0.3.0.
-
-- The grammar colours a tag (`@derive(Eq)`, `@test`: the `@` and its name) and a `name:` label (a named argument, a struct
-  literal's field, a parameter). Both were plain text before.
-- With a 0.3.0 toolchain the server colours a named argument's label as the parameter it names, shows that parameter on hover,
-  and finds it with go to definition, references and rename; a read of a name known to hold a value (`if x != none { x }`)
-  hovers as the value's type, not as the optional.
-
-- Snippets `derive` (a struct with derived traits), `ifsome` (`if (maybe != none) { }`), `matcho` (a `match` on an optional)
-  and `named` (a call with a named argument). Each expansion is compiled by the tests.
-- Fixed: the grammar coloured `t.0.1` (a tuple indexed twice) as `t.` and the float `0.1`.
-- With a 0.3.0 toolchain built from the same change: hover on a parameter with a default shows it (`height: Int = 2`), go to
-  definition on a nested struct written as a type (`Window.size`) reaches it, and go to definition on `import std.io` offers
-  the package's files (it answered nothing).
 
 Other language features that arrive with the compiler's 0.3.0 need no change in the extension: the grammar is generated from the
 compiler's token tables, which gained no words, and everything else is the server's. The grammar test now colours a struct
 written as a field's type, a destructuring pattern, a tuple, `?` and a `match` arm without braces. What the server answers
 for them (the outline of a nested struct, the type of a tuple, the name a pattern binds) needs a toolchain that ships 0.3.0.
+
+### Added
+
+- Typing `@` lists the tags that can be written there, each with what it does: `@derive` above a struct, `@unroll` in
+  front of a loop, nothing after a loop label (`outer@`).
+- `build.ums` scopes tell apart outer sections (`project`, `targets`), nested blocks and bare values
+  (`optimization = performance`, which was plain), so a theme colours each.
+- The grammar colours a tag (`@derive(Eq)`, `@test`: the `@` and its name) and a `name:` label (a named argument, a struct
+  literal's field, a parameter). Both were plain text before.
+- With a 0.3.0 toolchain the server colours a named argument's label as the parameter it names, shows that parameter on hover,
+  and finds it with go to definition, references and rename; a read of a name known to hold a value (`if x != none { x }`)
+  hovers as the value's type, not as the optional.
+- Snippets `derive` (a struct with derived traits), `ifsome` (`if (maybe != none) { }`), `matcho` (a `match` on an optional)
+  and `named` (a call with a named argument). Each expansion is compiled by the tests.
+- With a 0.3.0 toolchain built from the same change: hover on a parameter with a default shows it (`height: Int = 2`), go to
+  definition on a nested struct written as a type (`Window.size`) reaches it, and go to definition on `import std.io` offers
+  the package's files (it answered nothing).
+
+### Changed
+
+- After a `.` the list holds what is written for the value's type: its fields, methods and properties. `n.` on an `Int`
+  no longer lists every library function that takes a count or a descriptor first, a `String` is not offered the file
+  system, and a `T?` offers only what is written for optionals.
+- Toggle Line Comment in `build.ums` writes `//`, as `prismio init` and the JetBrains plugin do (`#` is still read).
+
+### Fixed
+
+- Enter after a manifest line that opens a bracket and holds a string (`executable("app") {`) did not indent.
+- The grammar coloured `t.0.1` (a tuple indexed twice) as `t.` and the float `0.1`.
 
 ## [0.1.0] - 2026-11-11
 

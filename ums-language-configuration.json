@@ -1,6 +1,6 @@
 {
   "comments": {
-    "lineComment": "#"
+    "lineComment": "//"
   },
   "brackets": [["{", "}"], ["[", "]"], ["(", ")"]],
   "autoClosingPairs": [
@@ -11,7 +11,7 @@
   ],
   "surroundingPairs": [["{", "}"], ["[", "]"], ["(", ")"], ["\"", "\""]],
   "indentationRules": {
-    "increaseIndentPattern": "^[^#\"]*(\\{|\\[|\\()[^}\\])\"#]*$",
+    "increaseIndentPattern": "^(?!\\s*(#|//))([^\"#/]|\"(\\\\.|[^\"\\\\])*\"|/(?!/))*[{\\[(]\\s*((#|//).*)?$",
     "decreaseIndentPattern": "^\\s*[}\\])]"
   },
   "wordPattern": "[A-Za-z_][A-Za-z0-9_.-]*",

@@ -10,8 +10,10 @@
     { "include": "#declaration" },
     { "include": "#args" },
     { "include": "#call" },
+    { "include": "#section" },
     { "include": "#block" },
     { "include": "#key" },
+    { "include": "#value" },
     { "include": "#constant" },
     { "include": "#punctuation" }
   ],
@@ -46,9 +48,17 @@
       "match": "([A-Za-z_][\\w-]*)(?=\\s*\\()",
       "captures": { "1": { "name": "entity.name.function.ums" } }
     },
+    "section": {
+      "match": "^([A-Za-z_][\\w-]*)(?=\\s*\\{)",
+      "captures": { "1": { "name": "keyword.other.section.ums" } }
+    },
     "block": {
       "match": "([A-Za-z_][\\w-]*)(?=\\s*\\{)",
-      "captures": { "1": { "name": "keyword.other.block.ums" } }
+      "captures": { "1": { "name": "entity.name.type.block.ums" } }
+    },
+    "value": {
+      "match": "(=)\\s*(?!(?:true|false|args)(?![\\w.-]))([a-z][\\w-]*)(?![\\w.-]|\\s*[({])",
+      "captures": { "1": { "name": "keyword.operator.assignment.ums" }, "2": { "name": "variable.other.enummember.ums" } }
     },
     "key": {
       "match": "([a-z_][\\w-]*)(?=\\s*=)",

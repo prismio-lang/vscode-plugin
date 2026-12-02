@@ -16,6 +16,13 @@ project {
     description = "costs $$5, \\"quoted\\""
 }
 
+profiles {
+    debug {
+        optimization = performance
+        debugInfo = false
+    }
+}
+
 targets {
     executable("app") {
         entry = "src/main.psm"
@@ -51,19 +58,24 @@ test("a manifest is coloured as its lexer reads it", async () => {
   assert.strictEqual(scopeOf(4, "enum"), "storage.type.ums");
   assert.strictEqual(scopeOf(4, "Channel"), "entity.name.constant.ums");
   assert.strictEqual(scopeOf(4, "STABLE"), "constant.other.ums");
-  assert.strictEqual(scopeOf(6, "project"), "keyword.other.block.ums");
+  assert.strictEqual(scopeOf(6, "project"), "keyword.other.section.ums");
   assert.strictEqual(scopeOf(7, "name"), "variable.other.property.ums");
   assert.strictEqual(scopeOf(7, "${Channel.BETA}"), "meta.interpolation.ums");
   assert.strictEqual(scopeOf(8, "VERSION"), "constant.other.ums");
   assert.strictEqual(scopeOf(9, "$$"), "constant.character.escape.ums");
   assert.strictEqual(scopeOf(9, '\\"'), "constant.character.escape.ums");
-  assert.strictEqual(scopeOf(13, "executable"), "entity.name.function.ums");
-  assert.strictEqual(scopeOf(14, "entry"), "variable.other.property.ums");
-  assert.strictEqual(scopeOf(15, "true"), "constant.language.boolean.ums");
-  assert.strictEqual(scopeOf(16, "native"), "keyword.other.block.ums");
-  assert.strictEqual(scopeOf(17, "source"), "entity.name.function.ums");
-  assert.strictEqual(scopeOf(24, "args"), "constant.language.args.ums");
-  assert.strictEqual(scopeOf(25, "42"), "constant.numeric.integer.ums");
+  assert.strictEqual(scopeOf(12, "profiles"), "keyword.other.section.ums");
+  assert.strictEqual(scopeOf(13, "debug"), "entity.name.type.block.ums");
+  assert.strictEqual(scopeOf(14, "optimization"), "variable.other.property.ums");
+  assert.strictEqual(scopeOf(14, "performance"), "variable.other.enummember.ums");
+  assert.strictEqual(scopeOf(15, "false"), "constant.language.boolean.ums");
+  assert.strictEqual(scopeOf(20, "executable"), "entity.name.function.ums");
+  assert.strictEqual(scopeOf(21, "entry"), "variable.other.property.ums");
+  assert.strictEqual(scopeOf(22, "true"), "constant.language.boolean.ums");
+  assert.strictEqual(scopeOf(23, "native"), "entity.name.type.block.ums");
+  assert.strictEqual(scopeOf(24, "source"), "entity.name.function.ums");
+  assert.strictEqual(scopeOf(31, "args"), "constant.language.args.ums");
+  assert.strictEqual(scopeOf(32, "42"), "constant.numeric.integer.ums");
 });
 
 test("a # or // inside a string is not a comment, and an unterminated string ends the line", async () => {
