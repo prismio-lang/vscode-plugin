@@ -5,7 +5,13 @@ What changes in the Prismio extension for VS Code. The format follows
 
 ## [Unreleased]
 
-Language features that arrive with the compiler's 0.3.0 need no change in the extension: the grammar is generated from the
+- The grammar colours a tag (`@derive(Eq)`, `@test`: the `@` and its name) and a `name:` label (a named argument, a struct
+  literal's field, a parameter). Both were plain text before.
+- With a 0.3.0 toolchain the server colours a named argument's label as the parameter it names, shows that parameter on hover,
+  and finds it with go to definition, references and rename; a read of a name known to hold a value (`if x != none { x }`)
+  hovers as the value's type, not as the optional.
+
+Other language features that arrive with the compiler's 0.3.0 need no change in the extension: the grammar is generated from the
 compiler's token tables, which gained no words, and everything else is the server's. The grammar test now colours a struct
 written as a field's type, a destructuring pattern, a tuple, `?` and a `match` arm without braces. What the server answers
 for them (the outline of a nested struct, the type of a tuple, the name a pattern binds) needs a toolchain that ships 0.3.0.

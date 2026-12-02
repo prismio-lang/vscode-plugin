@@ -22,6 +22,9 @@
       "include": "#declaration"
     },
     {
+      "include": "#tag"
+    },
+    {
       "include": "#keyword"
     },
     {
@@ -29,6 +32,9 @@
     },
     {
       "include": "#call"
+    },
+    {
+      "include": "#label"
     },
     {
       "include": "#operator"
@@ -217,6 +223,25 @@
       "captures": {
         "1": {
           "name": "entity.name.function.call.prismio"
+        }
+      }
+    },
+    "tag": {
+      "match": "(@)([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.tag.prismio"
+        },
+        "2": {
+          "name": "entity.name.tag.prismio"
+        }
+      }
+    },
+    "label": {
+      "match": "\\b([a-z_][A-Za-z0-9_]*)(?=\\s*:(?!:))",
+      "captures": {
+        "1": {
+          "name": "variable.other.property.prismio"
         }
       }
     },

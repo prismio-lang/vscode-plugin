@@ -54,6 +54,12 @@ test("a sample is coloured as the language reads it", async () => {
   has("    size: struct { w: Int, h: Int },", "Int", "support.type.builtin.prismio");
   has("    let Point { x, y: why, .. } = p", "Point", "entity.name.type.prismio");
   has("    let Point { x, y: why, .. } = p", "..", "keyword.operator.prismio");
+  // Tags and named arguments (0.3.0).
+  has("@derive(Eq, Display)", "derive", "entity.name.tag.prismio");
+  has("@derive(Eq, Display)", "@", "punctuation.definition.tag.prismio");
+  has("    total(by: 3, start: 1)", "by", "variable.other.property.prismio");
+  has("    total(by: 3, start: 1)", "total", "entity.name.function.call.prismio");
+  has("    let Point { x, y: why, .. } = p", "y", "variable.other.property.prismio");
   has("    let (a, b) = t", "let", "storage.type.prismio");
   has("    let n = parse(s)?", "parse", "entity.name.function.call.prismio");
   has("        Shape.Circle => print(),", "=>", "keyword.operator.prismio");
