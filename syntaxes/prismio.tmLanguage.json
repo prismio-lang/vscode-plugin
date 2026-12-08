@@ -173,7 +173,7 @@
           "name": "storage.type.prismio"
         },
         {
-          "match": "\\b(public|private|internal|unique|cold|hot|inline|noinline|noreturn|async|export|naked|section|align|repr|packed|volatile|prelude|part|freestanding|runtime|lang)\\b(?=\\s+[A-Za-z_(])",
+          "match": "\\b(public|private|internal|unique|borrow|cold|hot|inline|noinline|noreturn|async|export|naked|section|align|repr|packed|volatile|prelude|part|freestanding|runtime|lang)\\b(?=\\s+[A-Za-z_(])",
           "name": "storage.modifier.prismio"
         },
         {

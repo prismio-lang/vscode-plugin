@@ -3,7 +3,7 @@
 What changes in the Prismio extension for VS Code. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [0.2.0] - 2026-12-03
+## [0.2.0] - 2026-12-08
 
 For the compiler's 0.3.0. The extension still works with a 0.2.0 toolchain; the answers below need 0.3.0.
 
@@ -14,6 +14,7 @@ for them (the outline of a nested struct, the type of a tuple, the name a patter
 
 ### Added
 
+- With a 0.3.0 toolchain, completion in `build.ums` lists the profiles `defaultProfile` and `inherits` can name.
 - Typing `@` lists the tags that can be written there, each with what it does: `@derive` above a struct, `@unroll` in
   front of a loop, nothing after a loop label (`outer@`).
 - `build.ums` scopes tell apart outer sections (`project`, `targets`), nested blocks and bare values
@@ -36,6 +37,8 @@ for them (the outline of a nested struct, the type of a tuple, the name a patter
   system, and a `T?` offers only what is written for optionals. `std.term`'s colour methods are not on a bare `s.`
   until the file imports it (a letter after the dot finds them, with the import), the core traits' methods (`eq`,
   `cmp`, `hash`, `show`) come last, `t.` on a tuple offers `0`, `1`, and `1.` offers nothing.
+- With a 0.3.0 toolchain a profile is named without quotes (`defaultProfile = release`, `inherits = release`) and a quoted
+  name is an error; formatting writes two or more `authors` one per line and keeps a single one as written.
 - VS Code's word suggestions are off in Prismio files: where the server had nothing to offer, every word of the file
   was listed.
 - Toggle Line Comment in `build.ums` writes `//`, as `prismio init` and the JetBrains plugin do (`#` is still read).

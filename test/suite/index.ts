@@ -398,7 +398,7 @@ test("completion on an import line offers modules", async () => {
     e.replace(doc.uri, doc.lineAt(0).range, "import std.");
     await vscode.workspace.applyEdit(e);
     const members = await completions(doc, 0, 11, "io", ".");
-    assert.ok(["io", "math", "collections"].every((l) => members.map(label).includes(l)), members.map(label).slice(0, 30).join(","));
+    assert.ok(["io", "math", "iter"].every((l) => members.map(label).includes(l)), members.map(label).slice(0, 30).join(","));
   });
 });
 
